@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkillScanner — Security scanning for agent skills</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">S</div>
+        <div class="brand-text">
+          <h1>SkillScanner</h1>
+          <p>Security &amp; compliance scanning for agent skills, prompts, rules, and MCP configs.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="ruleCount">loading rules…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload skill files">
+          <input type="file" id="fileInput" multiple hidden />
+          <div class="dz-icon" aria-hidden="true">↑</div>
+          <p class="dz-title">Drop skill files here, or <span class="link">browse</span></p>
+          <p class="dz-hint">.md · .yaml · .json · .txt · prompt files · MCP configs — up to 2 MB each</p>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn ghost" id="sampleBtn" type="button">Load demo skill</button>
+          <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+          <span class="spacer"></span>
+          <button class="btn primary" id="scanBtn" type="button" disabled>Scan files</button>
+        </div>
+
+        <ul id="fileList" class="file-list"></ul>
+        <p id="notice" class="notice" hidden></p>
+      </section>
+
+      <section id="results" class="results" hidden></section>
+
+      <section class="panel rules-panel">
+        <details>
+          <summary>Detection rules <span id="ruleCount2" class="muted"></span></summary>
+          <div id="rulesList" class="rules-list"></div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>SkillScanner · static analysis only · findings are signals, not verdicts</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

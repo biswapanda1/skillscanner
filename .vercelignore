@@ -1,0 +1,7 @@
+# Deployment artifacts and local-only files
+tests/
+samples/
+node_modules/
+.vercel/
+*.log
+.DS_Store
