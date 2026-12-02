@@ -14,7 +14,7 @@
     "test": "node tests/run.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": "20.x"
   },
   "keywords": [
     "ai",
