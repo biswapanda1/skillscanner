@@ -47,6 +47,8 @@ function runRule(rule, file) {
       line: hit.line ?? null,
       column: hit.column ?? null,
       snippet: String(hit.snippet ?? '').slice(0, 300),
+      match: hit.match ?? null,
+      matchLength: hit.matchLength ?? (hit.match ? String(hit.match).length : null),
     });
   };
 
@@ -64,7 +66,13 @@ function runRule(rule, file) {
   if (rule.regex) {
     file.lines.forEach((line, i) => {
       for (const m of regexFind(line, rule.regex)) {
-        push({ line: i + 1, column: m.index + 1, snippet: line.trim().slice(0, 300) });
+        push({
+          line: i + 1,
+          column: m.index + 1,
+          snippet: line.trim().slice(0, 300),
+          match: m[0],
+          matchLength: m[0].length,
+        });
       }
     });
   }

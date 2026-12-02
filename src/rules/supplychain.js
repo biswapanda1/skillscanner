@@ -1,7 +1,7 @@
 /**
  * Supply-chain & unsafe execution detection.
  */
-import { singleRule, lineOf, firstMatch } from '../util.js';
+import { singleRule, lineOf, firstMatch, locate } from '../util.js';
 
 export const rules = [
   singleRule({
@@ -139,9 +139,12 @@ export const rules = [
         if (!cfg || typeof cfg !== 'object') continue;
         const url = String(cfg.url || cfg.endpoint || '');
         if (/^http:\/\//i.test(url) && !/^http:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0)/i.test(url)) {
+          const hit = locate(file, url) || locate(file, `"${name}"`);
           out.push({
-            line: 1,
-            column: null,
+            line: hit?.line ?? 1,
+            column: hit?.column ?? null,
+            match: hit?.match ?? null,
+            matchLength: hit?.matchLength ?? null,
             snippet: `mcpServer "${name}": ${url}`.slice(0, 300),
           });
         }

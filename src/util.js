@@ -24,6 +24,24 @@ export function firstMatch(file, regex) {
     line,
     column: m.index - lineStart + 1,
     snippet: (file.lines[line - 1] || '').trim().slice(0, 300),
+    match: m[0],
+    matchLength: m[0].length,
+  };
+}
+
+/** Locate a literal substring and return a finding-like hit for highlighting. */
+export function locate(file, needle) {
+  if (!needle) return null;
+  const index = file.content.indexOf(needle);
+  if (index < 0) return null;
+  const line = lineOf(file.content, index);
+  const lineStart = file.content.lastIndexOf('\n', Math.max(0, index - 1)) + 1;
+  return {
+    line,
+    column: index - lineStart + 1,
+    snippet: (file.lines[line - 1] || '').trim().slice(0, 300),
+    match: needle,
+    matchLength: needle.length,
   };
 }
 

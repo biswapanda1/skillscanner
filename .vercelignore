@@ -1,6 +1,7 @@
 # Deployment artifacts and local-only files
 tests/
 samples/
+mockups/
 node_modules/
 .vercel/
 *.log

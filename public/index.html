@@ -30,7 +30,6 @@
         </div>
 
         <div class="toolbar">
-          <button class="btn ghost" id="sampleBtn" type="button">Load demo skill</button>
           <button class="btn ghost" id="clearBtn" type="button">Clear</button>
           <span class="spacer"></span>
           <button class="btn primary" id="scanBtn" type="button" disabled>Scan files</button>
@@ -38,6 +37,17 @@
 
         <ul id="fileList" class="file-list"></ul>
         <p id="notice" class="notice" hidden></p>
+      </section>
+
+      <section class="panel samples-panel">
+        <div class="samples-head">
+          <div>
+            <h2>Try a sample</h2>
+            <p>Load a real artifact to see how SkillScanner scores it. Samples run locally in your browser.</p>
+          </div>
+          <button class="btn ghost" id="loadAllBtn" type="button">Load all 10</button>
+        </div>
+        <div class="sample-grid" id="sampleGrid"></div>
       </section>
 
       <section id="results" class="results" hidden></section>
@@ -54,6 +64,7 @@
       <span>SkillScanner · static analysis only · findings are signals, not verdicts</span>
     </footer>
 
+    <script src="/samples.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>

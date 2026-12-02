@@ -2,7 +2,7 @@
  * Permission & capability analysis.
  * Flags over-broad tool grants, dangerous combinations, and sensitive file access.
  */
-import { singleRule, lineOf, firstMatch } from '../util.js';
+import { singleRule, lineOf, firstMatch, locate } from '../util.js';
 
 export const rules = [
   singleRule({
@@ -167,9 +167,12 @@ export const rules = [
         const args = Array.isArray(cfg.args) ? cfg.args.join(' ') : String(cfg.args || '');
         const base = command.split(/[\\/]/).pop();
         if (/^(?:bash|sh|zsh|cmd|powershell|pwsh)$/i.test(base) && /(?:^|\s)-c(?:\s|$)/.test(args)) {
+          const hit = locate(file, `"${name}"`) || locate(file, command);
           out.push({
-            line: 1,
-            column: null,
+            line: hit?.line ?? 1,
+            column: hit?.column ?? null,
+            match: hit?.match ?? null,
+            matchLength: hit?.matchLength ?? null,
             snippet: `mcpServer "${name}": ${command} ${args}`.trim().slice(0, 300),
           });
         }
